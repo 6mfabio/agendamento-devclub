@@ -1,0 +1,21 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  service   String
+  date      String   // YYYY-MM-DD
+  time      String   // HH:MM
+  status    String   @default("Agendado") // Agendado, Confirmado, Concluído, Cancelado
+  createdAt DateTime @default(now())
+}

@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Desafio DevClub - Agendamento de Serviços
 
-## Getting Started
+Esta é uma aplicação full-stack de agendamento de serviços, contendo uma Área do Cliente para realizar agendamentos e uma Área Administrativa para gerenciar os pedidos.
 
-First, run the development server:
+## Tecnologias Utilizadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Frontend & Backend:** Next.js 15 (App Router)
+- **Linguagem:** JavaScript
+- **Banco de Dados:** SQLite
+- **ORM:** Prisma v7 com LibSQL Adapter
+- **Estilização:** Vanilla CSS (com uso de variáveis CSS, responsividade e estética Glassmorphism)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Ferramentas de IA Utilizadas
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Durante o desenvolvimento, utilizei a inteligência artificial do **Google Gemini (Antigravity IDE)** para:
+- Planejar a arquitetura do projeto e o modelo de banco de dados.
+- Agilizar a criação do código base em Next.js e configuração do Prisma.
+- Escrever este README e os textos da interface.
+- Implementar as regras de negócio de validação de horário no backend (garantindo que horários ocupados não fiquem disponíveis).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como Executar o Projeto Localmente
 
-## Learn More
+1. **Pré-requisitos:** Certifique-se de ter o Node.js instalado (versão 20.19 ou superior).
+2. **Instalar dependências:**
+   ```bash
+   npm install
+   ```
+3. **Configurar Banco de Dados:**
+   A aplicação utiliza SQLite, que é um banco de dados local baseado em arquivo. O arquivo do banco (`dev.db`) será criado automaticamente, mas as tabelas precisam ser geradas.
+   Execute as migrações do Prisma:
+   ```bash
+   npx prisma migrate dev
+   ```
+4. **Rodar a aplicação:**
+   ```bash
+   npm run dev
+   ```
+   Acesse a aplicação em [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+## Credenciais de Acesso
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Neste desafio, como o foco era na simplicidade e na estrutura da aplicação, não foi implementado um sistema de autenticação por senha para a Área Administrativa.
+Você pode acessar o painel de admin diretamente pela URL `/admin` ou clicando no link "Área Admin" na página inicial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisões Técnicas Adotadas
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Next.js com App Router:** Escolhido por permitir criar o frontend e a API no mesmo projeto, facilitando o deploy e a manutenção. Utilizei JavaScript conforme os requisitos solicitados de usar JS puro para lógica.
+2. **Vanilla CSS (Glassmorphism):** Para atender ao requisito de não utilizar Tailwind e ainda assim entregar uma interface rica e moderna, optei por Vanilla CSS com o tema *Glassmorphism* (fundo desfocado, bordas translúcidas), que é bonito e elegante.
+3. **SQLite + Prisma:** Uma solução robusta para persistência de dados que dispensa a necessidade de configurar servidores de banco de dados externos para avaliação local do projeto. Com a atualização para o Prisma 7, foi adotado o uso do adapter do `libsql` que provê ótima compatibilidade e estabilidade em ambientes locais e Edge.
+4. **Validação e UX:** O formulário previne agendamentos no passado, desabilita a escolha de horários enquanto as opções carregam do backend, e remove da lista de opções os horários já marcados no dia, garantindo integridade e boa experiência ao usuário.
