@@ -1,12 +1,12 @@
 import { PrismaClient } from '@prisma/client';
 import { createClient } from '@libsql/client';
-import { PrismaLibSQL } from '@prisma/adapter-libsql';
+import { PrismaLibSql } from '@prisma/adapter-libsql';
 
 const libsql = createClient({
   url: process.env.DATABASE_URL || 'file:./dev.db',
 });
 
-const adapter = new PrismaLibSQL(libsql);
+const adapter = new PrismaLibSql(libsql);
 
 const globalForPrisma = globalThis;
 
